@@ -173,8 +173,8 @@ class Pidgin < Formula
     system bin/"finch", "--version"
     system bin/"pidgin", "--version"
 
-    pid = spawn(bin/"pidgin", "--config=#{testpath}")
-    sleep 5
-    Process.kill "SIGTERM", pid
+    with_test_process(bin/"pidgin", "--config=#{testpath}") do
+      sleep 5
+    end
   end
 end
