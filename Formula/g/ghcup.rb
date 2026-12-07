@@ -37,12 +37,18 @@ class Ghcup < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  allow_network_access! :test
+
+  def fetch
     # Workaround to build with GHC 9.14 until serialise > 0.2.6.1 and dhall > 1.42.3 are released
-    args = ["--allow-newer=base,template-haskell"]
+    system "cabal", "v2-configure", "--allow-newer=base,template-haskell"
 
     system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
 
     bash_completion.install "scripts/shell-completions/bash" => "ghcup"
     fish_completion.install "scripts/shell-completions/fish" => "ghcup.fish"
